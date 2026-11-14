@@ -1,8 +1,8 @@
-/* Custom styles and animations for Doorbell Loop Inventory */
+/* Agentic AI Developer Theme - Doorbell Loop */
 
 @keyframes slideInUp {
   from {
-    transform: translateY(1rem);
+    transform: translateY(0.75rem);
     opacity: 0;
   }
   to {
@@ -17,23 +17,23 @@
   }
   to {
     opacity: 0;
-    transform: scale(0.95);
+    transform: scale(0.96);
   }
 }
 
 .toast {
-  animation: slideInUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: slideInUp 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   pointer-events: auto;
 }
 
 .toast.hiding {
-  animation: fadeOut 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeOut 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Custom scrollbars */
+/* Custom Scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 
 ::-webkit-scrollbar-track {
@@ -41,81 +41,62 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: rgba(255, 255, 255, 0.1);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Pipeline Stage Stepper Styles */
+.step-card {
+  transition: all 0.25s ease;
+}
+
+.step-card.step-active {
+  border-color: rgba(99, 102, 241, 0.7);
+  background-color: rgba(99, 102, 241, 0.1);
+  box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+  transform: translateY(-2px);
+}
+
+.step-card.step-active .step-badge {
+  background-color: #6366f1;
+  color: #ffffff;
+}
+
+.step-card.step-active .step-icon {
+  color: #818cf8;
+}
+
+.step-card.step-completed {
+  border-color: rgba(16, 185, 129, 0.4);
+  background-color: rgba(16, 185, 129, 0.05);
+}
+
+.step-card.step-completed .step-badge {
+  background-color: rgba(16, 185, 129, 0.2);
+  color: #34d399;
+}
+
+.step-card.step-completed .step-icon {
+  color: #34d399;
 }
 
 /* Row transition on deletion or addition */
 tr {
-  transition: all 0.2s ease-in-out;
-}
-
-/* Pulse animation for expiring items */
-.badge-warning-pulse {
-  animation: pulseWarning 2s infinite ease-in-out;
-}
-
-@keyframes pulseWarning {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.7;
-  }
-}
-
-/* Stepper Animation for Doorbell Review Loop Simulation */
-.step-card {
-  position: relative;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.step-card.step-active {
-  border-color: #6366f1;
-  background-color: #eef2ff;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
-}
-
-.step-card.step-active .step-badge {
-  background-color: #4f46e5;
-  color: #ffffff;
-  animation: pulseStep 1.2s infinite ease-in-out;
-}
-
-.step-card.step-active .step-icon {
-  color: #4f46e5;
-}
-
-.step-card.step-completed {
-  border-color: #10b981;
-  background-color: #f0fdf4;
-}
-
-.step-card.step-completed .step-badge {
-  background-color: #10b981;
-  color: #ffffff;
-}
-
-.step-card.step-completed .step-icon {
-  color: #10b981;
-}
-
-@keyframes pulseStep {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.15);
-  }
+  transition: background-color 0.15s ease;
 }
 
 /* Highlighting items skipped by the off-by-one bug */
 tr.row-skipped-by-bug {
-  background-color: #fff1f2 !important;
-  border-left: 4px solid #f43f5e;
+  background-color: rgba(244, 63, 94, 0.08) !important;
+  border-left: 3px solid #f43f5e !important;
+}
+
+/* Focus and input styling */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.8);
+  cursor: pointer;
 }

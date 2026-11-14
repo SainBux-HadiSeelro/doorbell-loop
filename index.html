@@ -1,26 +1,40 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Doorbell Loop — Loop Engineering & Inventory Tracker</title>
+  <title>Doorbell Loop // Autonomous Agentic AI Code-Review Engine</title>
+  
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="style.css">
+
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
           colors: {
-            brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
+            agent: {
+              bg: '#080c14',
+              surface: '#0d131f',
+              card: '#121a2b',
+              border: 'rgba(255, 255, 255, 0.08)',
+              borderActive: 'rgba(99, 102, 241, 0.4)',
+              accent: '#6366f1',
+              accentCyan: '#06b6d4',
+              accentEmerald: '#10b981',
             }
           }
         }
@@ -28,383 +42,378 @@
     }
   </script>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans antialiased">
+<body class="bg-[#080c14] text-slate-200 min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
 
-  <!-- Header / Navbar -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+  <!-- Ambient Glow Background Gradients -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[380px] bg-indigo-600/10 blur-[130px] rounded-full"></div>
+    <div class="absolute top-[35%] right-0 w-[500px] h-[300px] bg-cyan-500/5 blur-[120px] rounded-full"></div>
+  </div>
+
+  <!-- Header / Telemetry Bar -->
+  <header class="relative z-10 border-b border-white/[0.07] bg-[#0d131f]/80 backdrop-blur-md sticky top-0">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-md shadow-indigo-200">
-          <i data-lucide="repeat" class="w-5 h-5"></i>
+      
+      <!-- Brand & Agent Status -->
+      <div class="flex items-center gap-4">
+        <div class="relative flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-cyan-500 p-[1px] shadow-lg shadow-indigo-500/20">
+          <div class="w-full h-full bg-[#0d131f] rounded-[11px] flex items-center justify-center">
+            <i data-lucide="cpu" class="w-4 h-4 text-indigo-400"></i>
+          </div>
         </div>
         <div>
-          <h1 class="text-lg font-bold text-slate-900 leading-tight">Doorbell Loop Engineering</h1>
-          <p class="text-xs text-slate-500">Event-Driven CI/CD Loop & Algorithmic Loop Boundary Simulation</p>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm font-bold tracking-tight text-white font-mono uppercase">Doorbell Loop</h1>
+            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">v2.0-agentic</span>
+          </div>
+          <p class="text-[11px] text-slate-400 flex items-center gap-1.5">
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Autonomous Code-Review Loop</span>
+          </p>
         </div>
       </div>
-      <div class="flex items-center gap-3">
-        <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-200/60">
-          <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
-          <span>OpenCode Loop Demo</span>
-        </span>
+
+      <!-- Telemetry Tags & External Actions -->
+      <div class="flex items-center gap-2.5">
+        <div class="hidden md:flex items-center gap-2 font-mono text-[11px] bg-slate-900/90 px-3 py-1.5 rounded-lg border border-white/[0.06] text-slate-300">
+          <span class="text-slate-500">ENGINE:</span>
+          <span class="text-cyan-400">Opencode AST</span>
+          <span class="text-slate-700">|</span>
+          <span class="text-slate-500">EVENT:</span>
+          <span class="text-indigo-400">pull_request</span>
+        </div>
+
         <a href="https://github.com/SainBux-HadiSeelro/doorbell-loop" target="_blank" rel="noopener noreferrer" 
-           class="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors">
-          <i data-lucide="github" class="w-4 h-4"></i>
-          <span>GitHub Repo</span>
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-medium text-slate-300 bg-white/[0.04] hover:bg-white/[0.08] hover:text-white border border-white/[0.08] rounded-lg transition-all">
+          <i data-lucide="github" class="w-3.5 h-3.5"></i>
+          <span>Repository</span>
         </a>
       </div>
+
     </div>
   </header>
 
   <!-- Main Container -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full space-y-6">
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex-1 w-full space-y-6">
 
-    <!-- 1. Loop Engineering Section: Event-Driven "Doorbell Loop" Visualizer -->
-    <section class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-indigo-100 text-indigo-800">Concept 1</span>
-            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-              <i data-lucide="bell-ring" class="w-5 h-5 text-indigo-600"></i>
-              Event-Driven "Doorbell" Code Review Loop
-            </h2>
+    <!-- 1. Autonomous Agent Review Loop Pipeline -->
+    <section class="bg-[#0d131f]/90 border border-white/[0.08] rounded-2xl p-5 shadow-2xl shadow-black/40 backdrop-blur-xl">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/[0.06]">
+        <div class="flex items-center gap-2.5">
+          <div class="p-2 rounded-lg bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+            <i data-lucide="git-pull-request" class="w-4 h-4"></i>
           </div>
-          <p class="text-xs text-slate-500 mt-1">
-            Jaise ghar ki ghanti (doorbell) bajne par alert milta hai, PR open hone par Opencode AI khud-ba-khud review loop fire karta hai.
-          </p>
+          <div>
+            <h2 class="text-sm font-semibold text-white tracking-wide flex items-center gap-2">
+              Autonomous Event Loop Pipeline
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">Continuous Verification</span>
+            </h2>
+            <p class="text-xs text-slate-400 mt-0.5">Automated closed-loop verification: PR Opened &rarr; Action Triggered &rarr; AI Review &rarr; Bug Flagged.</p>
+          </div>
         </div>
+
+        <!-- Simulation Trigger Button -->
         <button id="btn-simulate-loop" 
-                class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-xs rounded-xl shadow-md shadow-indigo-100 transition-all hover:shadow-indigo-200">
-          <i data-lucide="play" class="w-3.5 h-3.5"></i>
-          <span>Simulate Doorbell Loop</span>
+                class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-600 text-white font-mono text-xs font-medium rounded-xl shadow-lg shadow-indigo-600/20 border border-indigo-400/20 transition-all hover:scale-[1.02] active:scale-[0.98]">
+          <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-300"></i>
+          <span>Trigger Agent Loop</span>
         </button>
       </div>
 
-      <!-- Stepper Pipeline -->
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mt-6">
-        <!-- Step 1 -->
-        <div id="step-node-1" class="step-card bg-slate-50 border border-slate-200 rounded-xl p-4 transition-all">
+      <!-- Pipeline Node Stepper -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+        <!-- Node 1 -->
+        <div id="step-node-1" class="step-card bg-[#121a2b]/60 border border-white/[0.06] rounded-xl p-3.5 transition-all">
           <div class="flex items-center justify-between mb-2">
-            <span class="w-7 h-7 rounded-full bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center step-badge">1</span>
-            <i data-lucide="bell" class="w-4 h-4 text-slate-400 step-icon"></i>
+            <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-white/[0.05] text-slate-400 step-badge">STAGE 01</span>
+            <i data-lucide="bell-ring" class="w-4 h-4 text-slate-500 step-icon"></i>
           </div>
-          <h4 class="text-sm font-bold text-slate-800">Event ("Doorbell")</h4>
-          <p class="text-xs text-slate-500 mt-1">PR opened from <code class="text-indigo-600">fix-attempt</code> branch.</p>
+          <h4 class="text-xs font-semibold text-slate-200">Doorbell Event</h4>
+          <p class="text-[11px] font-mono text-slate-400 mt-1">PR: <span class="text-indigo-400">fix-attempt &rarr; master</span></p>
         </div>
 
-        <!-- Step 2 -->
-        <div id="step-node-2" class="step-card bg-slate-50 border border-slate-200 rounded-xl p-4 transition-all">
+        <!-- Node 2 -->
+        <div id="step-node-2" class="step-card bg-[#121a2b]/60 border border-white/[0.06] rounded-xl p-3.5 transition-all">
           <div class="flex items-center justify-between mb-2">
-            <span class="w-7 h-7 rounded-full bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center step-badge">2</span>
-            <i data-lucide="cpu" class="w-4 h-4 text-slate-400 step-icon"></i>
+            <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-white/[0.05] text-slate-400 step-badge">STAGE 02</span>
+            <i data-lucide="play-circle" class="w-4 h-4 text-slate-500 step-icon"></i>
           </div>
-          <h4 class="text-sm font-bold text-slate-800">Action Trigger</h4>
-          <p class="text-xs text-slate-500 mt-1"><code class="text-indigo-600">opencode.yml</code> workflow triggers automatically.</p>
+          <h4 class="text-xs font-semibold text-slate-200">GitHub Actions</h4>
+          <p class="text-[11px] font-mono text-slate-400 mt-1"><span class="text-cyan-400">opencode.yml</span> dispatched</p>
         </div>
 
-        <!-- Step 3 -->
-        <div id="step-node-3" class="step-card bg-slate-50 border border-slate-200 rounded-xl p-4 transition-all">
+        <!-- Node 3 -->
+        <div id="step-node-3" class="step-card bg-[#121a2b]/60 border border-white/[0.06] rounded-xl p-3.5 transition-all">
           <div class="flex items-center justify-between mb-2">
-            <span class="w-7 h-7 rounded-full bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center step-badge">3</span>
-            <i data-lucide="bot" class="w-4 h-4 text-slate-400 step-icon"></i>
+            <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-white/[0.05] text-slate-400 step-badge">STAGE 03</span>
+            <i data-lucide="bot" class="w-4 h-4 text-slate-500 step-icon"></i>
           </div>
-          <h4 class="text-sm font-bold text-slate-800">Opencode Review</h4>
-          <p class="text-xs text-slate-500 mt-1">Opencode AI parses PR diff without human intervention.</p>
+          <h4 class="text-xs font-semibold text-slate-200">Opencode AI Review</h4>
+          <p class="text-[11px] font-mono text-slate-400 mt-1">AST loop analysis</p>
         </div>
 
-        <!-- Step 4 -->
-        <div id="step-node-4" class="step-card bg-slate-50 border border-slate-200 rounded-xl p-4 transition-all">
+        <!-- Node 4 -->
+        <div id="step-node-4" class="step-card bg-[#121a2b]/60 border border-white/[0.06] rounded-xl p-3.5 transition-all">
           <div class="flex items-center justify-between mb-2">
-            <span class="w-7 h-7 rounded-full bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center step-badge">4</span>
-            <i data-lucide="shield-alert" class="w-4 h-4 text-slate-400 step-icon"></i>
+            <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-white/[0.05] text-slate-400 step-badge">STAGE 04</span>
+            <i data-lucide="shield-check" class="w-4 h-4 text-slate-500 step-icon"></i>
           </div>
-          <h4 class="text-sm font-bold text-slate-800">Loop Bug Caught!</h4>
-          <p class="text-xs text-slate-500 mt-1">Off-by-one loop boundary bug flagged on GitHub PR.</p>
+          <h4 class="text-xs font-semibold text-slate-200">Bug Intercepted</h4>
+          <p class="text-[11px] font-mono text-slate-400 mt-1">Flagged <span class="text-rose-400">len(items)-1</span></p>
         </div>
       </div>
 
-      <!-- Live Simulation Log / Console -->
-      <div id="loop-console" class="mt-4 p-3 bg-slate-900 text-slate-300 font-mono text-xs rounded-xl border border-slate-800 hidden">
-        <div class="flex items-center gap-2 mb-1.5 text-slate-400 pb-1.5 border-b border-slate-800">
-          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span>Doorbell Loop Event Console</span>
+      <!-- Live Agent Terminal Output -->
+      <div class="mt-3.5 bg-[#080c14] border border-white/[0.07] rounded-xl p-3 font-mono text-xs">
+        <div class="flex items-center justify-between pb-2 border-b border-white/[0.05] text-[11px] text-slate-500">
+          <div class="flex items-center gap-2">
+            <div class="flex gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+            </div>
+            <span class="text-slate-400 font-semibold ml-1">AGENT STREAM // telemetry.log</span>
+          </div>
+          <span class="text-[10px] text-slate-500">STATUS: IDLE</span>
         </div>
-        <p id="loop-console-text" class="text-emerald-400">Ready to simulate...</p>
+        <p id="loop-console-text" class="text-slate-400 mt-2 text-[11px] leading-relaxed flex items-center gap-2">
+          <span class="text-indigo-400">&gt;</span> Agent standby. Click "Trigger Agent Loop" to simulate the closed loop review.
+        </p>
       </div>
     </section>
 
-    <!-- 2. Loop Engineering Section: Algorithmic Loop Boundary Toggle -->
-    <section class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-2xl p-6 border border-indigo-900/50 shadow-md">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <!-- 2. Loop Execution Mode Selector & Telemetry Controls -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      
+      <!-- Loop Bound Mode Toggle -->
+      <div class="lg:col-span-2 bg-[#0d131f]/90 border border-white/[0.08] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div class="flex items-center gap-2">
-            <span class="px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-amber-400 text-slate-950">Concept 2</span>
-            <h3 class="text-base font-bold text-white flex items-center gap-2">
-              <i data-lucide="code-2" class="w-5 h-5 text-indigo-400"></i>
-              Algorithmic Loop Boundary Simulation (`inventory.py`)
-            </h3>
+            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+            <span class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-300">Loop Bound Engine</span>
           </div>
-          <p class="text-xs text-slate-300 mt-1 max-w-2xl leading-relaxed">
-            Test karein ke loop bounds mein subtle off-by-one error kaise data corrupt karta hai. 
-            <strong>Clean Mode</strong> poori list check karta hai, jabke <strong>Buggy Mode</strong> aakhri item ko silently skip kar deta hai!
-          </p>
+          <p class="text-xs text-slate-400 mt-0.5">Toggle between baseline execution and planted off-by-one bug.</p>
         </div>
 
-        <!-- Mode Toggle Switch -->
-        <div class="flex items-center gap-3 bg-slate-800/90 p-1.5 rounded-xl border border-slate-700">
+        <div class="flex items-center gap-1.5 bg-[#080c14] p-1 rounded-xl border border-white/[0.08]">
           <button id="btn-mode-clean" 
-                  class="px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 transition-all bg-emerald-600 text-white shadow-sm">
-            <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
-            <span>Clean: len(items)</span>
+                  class="px-3 py-1.5 rounded-lg font-mono text-xs font-semibold flex items-center gap-1.5 transition-all bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+            <i data-lucide="check" class="w-3.5 h-3.5"></i>
+            <span>Clean: range(len)</span>
           </button>
           <button id="btn-mode-buggy" 
-                  class="px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 transition-all text-slate-300 hover:text-white hover:bg-slate-700/60">
+                  class="px-3 py-1.5 rounded-lg font-mono text-xs font-semibold flex items-center gap-1.5 transition-all text-slate-400 hover:text-slate-200 hover:bg-white/[0.04]">
             <i data-lucide="bug" class="w-3.5 h-3.5"></i>
-            <span>Planted Bug: len(items)-1</span>
+            <span>Planted Bug: len - 1</span>
           </button>
         </div>
       </div>
 
-      <!-- Current Mode Banner Alert -->
-      <div id="mode-alert-banner" class="mt-4 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs flex items-center justify-between">
-        <span class="flex items-center gap-2">
-          <i data-lucide="info" class="w-4 h-4 text-emerald-400"></i>
-          <span id="mode-alert-text"><strong>Clean Mode Active:</strong> Iterating through all <code>range(len(items))</code>. Expired items are properly purged.</span>
-        </span>
-        <span class="font-mono text-[11px] opacity-80">Branch: master</span>
-      </div>
-    </section>
-
-    <!-- Top Banner / Reference Date Bar -->
-    <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl">
-          <i data-lucide="calendar" class="w-5 h-5"></i>
-        </div>
+      <!-- Comparison Reference Date Bar -->
+      <div class="bg-[#0d131f]/90 border border-white/[0.08] rounded-2xl p-4 flex items-center justify-between gap-3">
         <div>
-          <label for="reference-date" class="block text-xs font-semibold uppercase tracking-wider text-slate-500">
-            Comparison Date ("Today")
+          <label for="reference-date" class="block text-[11px] font-mono uppercase text-slate-400">
+            Comparison "Today"
           </label>
-          <p class="text-xs text-slate-400">Used by <code class="text-indigo-600 font-mono">remove_expired_items(items, today)</code></p>
+          <p class="text-[10px] text-slate-500">Evaluates expiry against this date</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <input type="date" id="reference-date" 
+                 class="px-2.5 py-1.5 bg-[#080c14] border border-white/[0.1] rounded-lg text-xs font-mono text-slate-200 focus:outline-none focus:border-indigo-500 transition-colors">
+          <button id="btn-set-today" title="Reset to today"
+                  class="p-1.5 bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 rounded-lg transition-colors">
+            <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+          </button>
         </div>
       </div>
-      <div class="flex flex-wrap items-center gap-3">
-        <input type="date" id="reference-date" 
-               class="px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm font-medium focus:ring-2 focus:ring-indigo-500 focus:outline-none">
-        <button id="btn-set-today" 
-                class="px-3 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors">
-          Reset to Real Today
-        </button>
-      </div>
+
     </div>
 
-    <!-- Metrics Cards Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <!-- Total Items -->
-      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-center justify-between">
+    <!-- 3. Metrics Strip (Linear/Raycast style chips) -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="bg-[#0d131f]/80 border border-white/[0.07] rounded-xl p-3 flex items-center justify-between">
         <div>
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Items</p>
-          <h3 id="stat-total" class="text-3xl font-extrabold text-slate-900 mt-1">0</h3>
+          <p class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">Total Items</p>
+          <h3 id="stat-total" class="text-xl font-bold font-mono text-white mt-0.5">0</h3>
         </div>
-        <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center">
-          <i data-lucide="package" class="w-6 h-6"></i>
+        <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center">
+          <i data-lucide="layers" class="w-4 h-4"></i>
         </div>
       </div>
 
-      <!-- Active / Valid -->
-      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-center justify-between">
+      <div class="bg-[#0d131f]/80 border border-white/[0.07] rounded-xl p-3 flex items-center justify-between">
         <div>
-          <p class="text-xs font-semibold uppercase tracking-wider text-emerald-600">Active / Valid</p>
-          <h3 id="stat-valid" class="text-3xl font-extrabold text-emerald-600 mt-1">0</h3>
+          <p class="text-[11px] font-mono text-emerald-400 uppercase tracking-wider">Valid / Active</p>
+          <h3 id="stat-valid" class="text-xl font-bold font-mono text-emerald-400 mt-0.5">0</h3>
         </div>
-        <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center">
-          <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+        <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+          <i data-lucide="check-circle" class="w-4 h-4"></i>
         </div>
       </div>
 
-      <!-- Expiring Soon -->
-      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-center justify-between">
+      <div class="bg-[#0d131f]/80 border border-white/[0.07] rounded-xl p-3 flex items-center justify-between">
         <div>
-          <p class="text-xs font-semibold uppercase tracking-wider text-amber-500">Expiring Soon (≤ 7d)</p>
-          <h3 id="stat-warning" class="text-3xl font-extrabold text-amber-600 mt-1">0</h3>
+          <p class="text-[11px] font-mono text-amber-400 uppercase tracking-wider">Warning (≤7d)</p>
+          <h3 id="stat-warning" class="text-xl font-bold font-mono text-amber-400 mt-0.5">0</h3>
         </div>
-        <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center">
-          <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+        <div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center">
+          <i data-lucide="alert-triangle" class="w-4 h-4"></i>
         </div>
       </div>
 
-      <!-- Expired -->
-      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-center justify-between">
+      <div class="bg-[#0d131f]/80 border border-white/[0.07] rounded-xl p-3 flex items-center justify-between">
         <div>
-          <p class="text-xs font-semibold uppercase tracking-wider text-rose-500">Expired Items</p>
-          <h3 id="stat-expired" class="text-3xl font-extrabold text-rose-600 mt-1">0</h3>
+          <p class="text-[11px] font-mono text-rose-400 uppercase tracking-wider">Expired</p>
+          <h3 id="stat-expired" class="text-xl font-bold font-mono text-rose-400 mt-0.5">0</h3>
         </div>
-        <div class="w-12 h-12 bg-rose-50 text-rose-600 rounded-xl flex items-center justify-center">
-          <i data-lucide="x-circle" class="w-6 h-6"></i>
+        <div class="w-8 h-8 rounded-lg bg-rose-500/10 text-rose-400 flex items-center justify-center">
+          <i data-lucide="x-circle" class="w-4 h-4"></i>
         </div>
       </div>
     </div>
 
-    <!-- Action Bar & Add Form -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <!-- Add Item Card -->
-      <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
-        <div>
-          <div class="flex items-center gap-2 mb-4">
-            <div class="p-2 bg-indigo-50 text-indigo-600 rounded-lg">
-              <i data-lucide="plus" class="w-4 h-4"></i>
-            </div>
-            <h2 class="text-base font-bold text-slate-900">Add Inventory Item</h2>
+    <!-- 4. Inventory Data Matrix & Actions -->
+    <div class="bg-[#0d131f]/90 border border-white/[0.08] rounded-2xl p-5 shadow-xl">
+      
+      <!-- Action Toolbar -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4 pb-4 border-b border-white/[0.06]">
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Search Input -->
+          <div class="relative">
+            <i data-lucide="search" class="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-500"></i>
+            <input type="text" id="search-input" placeholder="Search inventory..."
+                   class="pl-8 pr-3 py-1.5 bg-[#080c14] border border-white/[0.08] rounded-xl text-xs font-mono text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 w-56">
           </div>
-          <form id="add-item-form" class="space-y-4">
-            <div>
-              <label for="item-name" class="block text-xs font-medium text-slate-600 mb-1">Item Name</label>
-              <input type="text" id="item-name" required placeholder="e.g. Organic Milk, Apples"
-                     class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:bg-white focus:outline-none transition-all">
-            </div>
-            <div>
-              <label for="item-expiry" class="block text-xs font-medium text-slate-600 mb-1">Expiry Date (YYYY-MM-DD)</label>
-              <input type="date" id="item-expiry" required
-                     class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:bg-white focus:outline-none transition-all">
-            </div>
-            <div>
-              <label for="item-category" class="block text-xs font-medium text-slate-600 mb-1">Category (Optional)</label>
-              <select id="item-category"
-                      class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:bg-white focus:outline-none transition-all">
-                <option value="Groceries">Groceries</option>
-                <option value="Dairy">Dairy</option>
-                <option value="Produce">Produce</option>
-                <option value="Bakery">Bakery</option>
-                <option value="Beverages">Beverages</option>
-                <option value="Other">Other</option>
-              </select>
-            </div>
-            <button type="submit"
-                    class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm rounded-xl shadow-md shadow-indigo-100 transition-all hover:shadow-indigo-200">
-              <i data-lucide="plus-circle" class="w-4 h-4"></i>
-              <span>Add to Inventory</span>
-            </button>
-          </form>
+
+          <!-- Status Filter -->
+          <select id="filter-status"
+                  class="px-2.5 py-1.5 bg-[#080c14] border border-white/[0.08] rounded-xl text-xs font-mono text-slate-300 focus:outline-none focus:border-indigo-500">
+            <option value="all">All Items</option>
+            <option value="valid">Active Only</option>
+            <option value="warning">Expiring Soon</option>
+            <option value="expired">Expired Only</option>
+          </select>
         </div>
 
-        <!-- Quick Presets -->
-        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
-          <button id="btn-load-sample" class="text-xs font-medium text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
-            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Load Sample Data -->
+          <button id="btn-load-sample" 
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono text-slate-300 bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] transition-colors">
+            <i data-lucide="database" class="w-3.5 h-3.5 text-indigo-400"></i>
             <span>Load Unit-Test Samples</span>
           </button>
-          <button id="btn-clear-all" class="text-xs font-medium text-rose-500 hover:text-rose-700 flex items-center gap-1">
-            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-            <span>Clear All</span>
-          </button>
-        </div>
-      </div>
 
-      <!-- Inventory Table & Management -->
-      <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col">
-        <!-- Controls Bar -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-          <div class="flex items-center gap-2">
-            <div class="relative flex-1 sm:w-64">
-              <i data-lucide="search" class="w-4 h-4 absolute left-3 top-3 text-slate-400"></i>
-              <input type="text" id="search-input" placeholder="Search items..."
-                     class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:bg-white focus:outline-none">
-            </div>
-            <!-- Status Filter -->
-            <select id="filter-status"
-                    class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
-              <option value="all">All Items</option>
-              <option value="valid">Active Only</option>
-              <option value="warning">Expiring Soon</option>
-              <option value="expired">Expired Only</option>
-            </select>
-          </div>
-
-          <!-- Purge Expired Items Action -->
+          <!-- Purge Expired Action -->
           <button id="btn-remove-expired"
-                  class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-medium text-sm rounded-xl shadow-sm transition-all hover:shadow-rose-100 whitespace-nowrap">
-            <i data-lucide="trash" class="w-4 h-4"></i>
-            <span>Remove Expired Items</span>
+                  class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl text-xs font-mono font-medium text-white bg-rose-600 hover:bg-rose-500 shadow-md shadow-rose-900/20 transition-all">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            <span>Purge Expired [Execute Loop]</span>
           </button>
         </div>
+      </div>
 
-        <!-- Table Container -->
-        <div class="overflow-x-auto flex-1 border border-slate-100 rounded-xl">
-          <table class="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr class="bg-slate-50/80 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-100">
-                <th class="py-3 px-4 font-semibold">Item</th>
-                <th class="py-3 px-4 font-semibold">Category</th>
-                <th class="py-3 px-4 font-semibold">Expiry Date</th>
-                <th class="py-3 px-4 font-semibold">Status</th>
-                <th class="py-3 px-4 font-semibold text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody id="inventory-tbody" class="divide-y divide-slate-100">
-              <!-- Dynamically populated via app.js -->
-            </tbody>
-          </table>
-          <div id="empty-state" class="hidden py-12 text-center">
-            <div class="w-12 h-12 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-3">
-              <i data-lucide="inbox" class="w-6 h-6"></i>
-            </div>
-            <p class="text-sm font-semibold text-slate-700">No items found</p>
-            <p class="text-xs text-slate-400 mt-1">Add items using the form or click "Load Unit-Test Samples"</p>
-          </div>
+      <!-- Quick Add Row Form -->
+      <form id="add-item-form" class="mb-4 p-3 bg-[#080c14]/90 border border-white/[0.06] rounded-xl flex flex-wrap md:flex-nowrap items-center gap-2">
+        <div class="flex-1 min-w-[140px]">
+          <input type="text" id="item-name" required placeholder="Item name (e.g. Avocado)"
+                 class="w-full px-3 py-1.5 bg-transparent border border-white/[0.08] rounded-lg text-xs font-mono text-slate-200 placeholder-slate-600 focus:outline-none focus:border-indigo-500">
         </div>
+        <div class="w-36">
+          <select id="item-category"
+                  class="w-full px-2.5 py-1.5 bg-[#0d131f] border border-white/[0.08] rounded-lg text-xs font-mono text-slate-300 focus:outline-none focus:border-indigo-500">
+            <option value="Produce">Produce</option>
+            <option value="Dairy">Dairy</option>
+            <option value="Bakery">Bakery</option>
+            <option value="Beverages">Beverages</option>
+            <option value="Groceries">Groceries</option>
+          </select>
+        </div>
+        <div class="w-40">
+          <input type="date" id="item-expiry" required
+                 class="w-full px-2.5 py-1.5 bg-[#0d131f] border border-white/[0.08] rounded-lg text-xs font-mono text-slate-200 focus:outline-none focus:border-indigo-500">
+        </div>
+        <button type="submit" 
+                class="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-mono font-medium flex items-center gap-1.5 whitespace-nowrap shadow-sm transition-colors">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+          <span>Add Item</span>
+        </button>
+      </form>
 
-        <!-- Footer / Python Logic Badge -->
-        <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between text-xs text-slate-500 gap-2">
-          <span class="flex items-center gap-1.5">
-            <i data-lucide="terminal" class="w-3.5 h-3.5 text-indigo-500"></i>
-            <span>Current Execution: <code id="active-algorithm-label" class="font-mono text-slate-700 font-semibold">remove_expired_items_clean()</code></span>
-          </span>
-          <span id="filtered-count" class="font-medium text-slate-600">Showing 0 items</span>
+      <!-- Modern Table -->
+      <div class="overflow-x-auto border border-white/[0.06] rounded-xl bg-[#080c14]/60">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-white/[0.02] text-slate-400 font-mono text-[11px] uppercase tracking-wider border-b border-white/[0.06]">
+              <th class="py-2.5 px-4 font-semibold">Item & Index</th>
+              <th class="py-2.5 px-4 font-semibold">Category</th>
+              <th class="py-2.5 px-4 font-semibold">Expiry Date</th>
+              <th class="py-2.5 px-4 font-semibold">Status Tag</th>
+              <th class="py-2.5 px-4 font-semibold text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody id="inventory-tbody" class="divide-y divide-white/[0.04]">
+            <!-- Injected via app.js -->
+          </tbody>
+        </table>
+        
+        <div id="empty-state" class="hidden py-10 text-center">
+          <p class="text-xs font-mono text-slate-500">Inventory queue is empty.</p>
         </div>
       </div>
+
+      <!-- Footer Status Line -->
+      <div class="mt-3 flex items-center justify-between text-[11px] font-mono text-slate-500">
+        <span class="flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+          <span>Target Routine: <code id="active-algorithm-label" class="text-indigo-300">remove_expired_items_clean()</code></span>
+        </span>
+        <span id="filtered-count">Showing 0 items</span>
+      </div>
+
     </div>
 
-    <!-- Interactive Loop Comparison Card -->
-    <div class="bg-slate-900 text-slate-200 rounded-2xl p-6 border border-slate-800 shadow-xl">
-      <div class="flex items-center justify-between mb-4">
+    <!-- 5. Code Boundary Diff Inspector -->
+    <div class="bg-[#080c14] border border-white/[0.08] rounded-2xl p-4 font-mono text-xs">
+      <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/[0.06]">
         <div class="flex items-center gap-2">
-          <div class="w-3 h-3 rounded-full bg-rose-500"></div>
-          <div class="w-3 h-3 rounded-full bg-amber-500"></div>
-          <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
-          <span class="text-xs font-mono text-slate-400 ml-2">Loop Bound Comparison (`inventory.py`)</span>
+          <i data-lucide="git-commit" class="w-4 h-4 text-indigo-400"></i>
+          <span class="text-slate-300 font-semibold">AST Code Diff Inspector (inventory.py:11)</span>
         </div>
-        <span class="text-xs font-medium bg-slate-800 px-2.5 py-1 rounded text-slate-300">Clean (master) vs Planted Bug (fix-attempt)</span>
+        <span class="text-[10px] text-slate-500">EVENT-DRIVEN CODE REVIEW TARGET</span>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs">
-        <div class="bg-slate-950 p-4 rounded-xl border border-emerald-900/40">
-          <p class="text-emerald-400 mb-2 font-semibold">✓ Clean Loop (master branch)</p>
-          <pre class="text-slate-300 leading-relaxed overflow-x-auto"><code>def remove_expired_items(items, today):
-    result = []
-    # Checks ALL items from index 0 to len(items)-1
-    for i in range(len(items)):
-        name, expiry_date = items[i]
-        if expiry_date > today:
-            result.append((name, expiry_date))
-    return result</code></pre>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px]">
+        <div class="bg-[#0d131f] p-3 rounded-xl border border-emerald-500/20">
+          <div class="flex items-center justify-between text-emerald-400 font-semibold mb-2">
+            <span>master (Baseline Clean)</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30">PASS</span>
+          </div>
+          <pre class="text-slate-300 leading-relaxed overflow-x-auto"><code><span class="text-slate-600">10 |</span> result = []
+<span class="text-slate-600">11 |</span> <span class="text-emerald-400 font-bold">for i in range(len(items)):</span>
+<span class="text-slate-600">12 |</span>     name, expiry_date = items[i]
+<span class="text-slate-600">13 |</span>     if expiry_date &gt; today:
+<span class="text-slate-600">14 |</span>         result.append((name, expiry_date))
+<span class="text-slate-600">15 |</span> return result</code></pre>
         </div>
-        <div class="bg-slate-950 p-4 rounded-xl border border-rose-900/40">
-          <p class="text-rose-400 mb-2 font-semibold">✗ Planted Off-by-One Bug (fix-attempt branch)</p>
-          <pre class="text-slate-300 leading-relaxed overflow-x-auto"><code>def remove_expired_items(items, today):
-    result = []
-    # BUG: Stops early! Last element items[-1] is SKIPPED
-    for i in range(len(items) - 1):
-        name, expiry_date = items[i]
-        if expiry_date > today:
-            result.append((name, expiry_date))
-    return result</code></pre>
+
+        <div class="bg-[#0d131f] p-3 rounded-xl border border-rose-500/20">
+          <div class="flex items-center justify-between text-rose-400 font-semibold mb-2">
+            <span>fix-attempt (Engineered Planted Bug)</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-500/10 border border-rose-500/30">FLAGGED</span>
+          </div>
+          <pre class="text-slate-300 leading-relaxed overflow-x-auto"><code><span class="text-slate-600">10 |</span> result = []
+<span class="text-slate-600">11 |</span> <span class="text-rose-400 font-bold">for i in range(len(items) - 1):</span>  <span class="text-slate-500"># &lt;-- BUG</span>
+<span class="text-slate-600">12 |</span>     name, expiry_date = items[i]
+<span class="text-slate-600">13 |</span>     if expiry_date &gt; today:
+<span class="text-slate-600">14 |</span>         result.append((name, expiry_date))
+<span class="text-slate-600">15 |</span> return result</code></pre>
         </div>
       </div>
     </div>
 
   </main>
 
-  <!-- Notification Toast Container -->
+  <!-- Toast Notification Container -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Scripts -->
