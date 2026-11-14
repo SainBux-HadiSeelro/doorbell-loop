@@ -2,6 +2,7 @@
 
 <div align="center">
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?style=for-the-badge&logo=vercel&logoColor=white)](https://doorbell-loop.vercel.app/)
 [![Agentic CI](https://img.shields.io/badge/Agentic%20CI-Autonomous%20Review-6366f1?style=for-the-badge&logo=githubactions&logoColor=white)](.github/workflows/opencode.yml)
 [![Opencode Engine](https://img.shields.io/badge/Engine-Opencode%20v0.2.0-06b6d4?style=for-the-badge&logo=openai&logoColor=white)](https://github.com/hugobrecho/opencode)
 [![Tests](https://img.shields.io/badge/Unit%20Tests-6%2F6%20Passing-10b981?style=for-the-badge&logo=python&logoColor=white)](test_inventory.py)
@@ -11,7 +12,7 @@
   <strong>An event-driven autonomous code-review loop that intercepts algorithmic loop boundary errors before merge.</strong>
 </p>
 
-[System Specifications](SPECIFICATION.md) • [Interactive Web HUD](index.html) • [Planted Bug Case Study](#-the-planted-loop-bound-bug) • [Quickstart](#-quickstart)
+[Live Demo](https://doorbell-loop.vercel.app/) • [System Specifications](SPECIFICATION.md) • [Planted Bug Case Study](#-the-planted-loop-bound-bug) • [Quickstart](#-quickstart)
 
 </div>
 
@@ -37,6 +38,8 @@ flowchart LR
 ---
 
 ## 🖥️ Interactive Web HUD (Frontend)
+
+> 🌐 **Production Live Demo**: [**https://doorbell-loop.vercel.app/**](https://doorbell-loop.vercel.app/)
 
 The repository features a modern, dark-mode developer dashboard designed in the **Linear / Cursor** aesthetic to test and visualize the system in real time:
 

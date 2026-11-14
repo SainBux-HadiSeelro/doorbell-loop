@@ -120,6 +120,7 @@ Targeting collection filtering where loop boundary must encompass the complete s
 
 ### 5.1 Architecture Overview
 The frontend serves as an operational dashboard to test both the **CI/CD Review Loop** and the **Algorithmic Loop Boundaries**:
+- **Production Live Deployment**: [https://doorbell-loop.vercel.app/](https://doorbell-loop.vercel.app/)
 
 ```
 ┌────────────────────────────────────────────────────────┐
