@@ -67,3 +67,55 @@ tr {
     opacity: 0.7;
   }
 }
+
+/* Stepper Animation for Doorbell Review Loop Simulation */
+.step-card {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.step-card.step-active {
+  border-color: #6366f1;
+  background-color: #eef2ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+}
+
+.step-card.step-active .step-badge {
+  background-color: #4f46e5;
+  color: #ffffff;
+  animation: pulseStep 1.2s infinite ease-in-out;
+}
+
+.step-card.step-active .step-icon {
+  color: #4f46e5;
+}
+
+.step-card.step-completed {
+  border-color: #10b981;
+  background-color: #f0fdf4;
+}
+
+.step-card.step-completed .step-badge {
+  background-color: #10b981;
+  color: #ffffff;
+}
+
+.step-card.step-completed .step-icon {
+  color: #10b981;
+}
+
+@keyframes pulseStep {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+/* Highlighting items skipped by the off-by-one bug */
+tr.row-skipped-by-bug {
+  background-color: #fff1f2 !important;
+  border-left: 4px solid #f43f5e;
+}

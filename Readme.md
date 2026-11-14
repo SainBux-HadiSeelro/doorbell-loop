@@ -17,9 +17,11 @@ Repo structure:
 An interactive, responsive single-page web dashboard is included to visualize and test the inventory management and expiry filtering logic.
 
 ### Features
+- **Doorbell Review Loop Simulator**: Interactive visualizer showing how opening a PR triggers GitHub Actions and OpenCode automated code review.
+- **Algorithmic Loop Boundary Toggle**: Switch between **Clean Loop (`len(items)`)** and **Planted Bug (`len(items) - 1`)** to see how off-by-one errors silently leave expired data behind.
 - **Visual Inventory Management**: Add new items, assign categories and expiration dates.
 - **Dynamic "Today" Comparison**: Pick any date to simulate `today` and see which items expire.
-- **One-Click Purge**: Executes the `remove_expired_items(items, today)` algorithm to instantly prune expired items.
+- **One-Click Purge**: Executes the `remove_expired_items(items, today)` algorithm to prune expired items.
 - **Real-Time Analytics**: Live counters for Total Items, Active Items, Items Expiring Soon (≤ 7 days), and Expired Items.
 - **Search & Filter**: Filter by status (Active, Expiring Soon, Expired) or search by name/category.
 - **Local Persistence**: Inventory changes are saved automatically in your browser's local storage.

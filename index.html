@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smart Inventory & Expiry Tracker</title>
+  <title>Doorbell Loop — Loop Engineering & Inventory Tracker</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Lucide Icons CDN -->
@@ -35,16 +35,20 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-md shadow-indigo-200">
-          <i data-lucide="boxes" class="w-5 h-5"></i>
+          <i data-lucide="repeat" class="w-5 h-5"></i>
         </div>
         <div>
-          <h1 class="text-lg font-bold text-slate-900 leading-tight">Doorbell Loop Inventory</h1>
-          <p class="text-xs text-slate-500">Event-Driven Expiry & Inventory Management</p>
+          <h1 class="text-lg font-bold text-slate-900 leading-tight">Doorbell Loop Engineering</h1>
+          <p class="text-xs text-slate-500">Event-Driven CI/CD Loop & Algorithmic Loop Boundary Simulation</p>
         </div>
       </div>
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-3">
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-200/60">
+          <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+          <span>OpenCode Loop Demo</span>
+        </span>
         <a href="https://github.com/SainBux-HadiSeelro/doorbell-loop" target="_blank" rel="noopener noreferrer" 
-           class="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors">
+           class="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors">
           <i data-lucide="github" class="w-4 h-4"></i>
           <span>GitHub Repo</span>
         </a>
@@ -54,6 +58,123 @@
 
   <!-- Main Container -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full space-y-6">
+
+    <!-- 1. Loop Engineering Section: Event-Driven "Doorbell Loop" Visualizer -->
+    <section class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-indigo-100 text-indigo-800">Concept 1</span>
+            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="bell-ring" class="w-5 h-5 text-indigo-600"></i>
+              Event-Driven "Doorbell" Code Review Loop
+            </h2>
+          </div>
+          <p class="text-xs text-slate-500 mt-1">
+            Jaise ghar ki ghanti (doorbell) bajne par alert milta hai, PR open hone par Opencode AI khud-ba-khud review loop fire karta hai.
+          </p>
+        </div>
+        <button id="btn-simulate-loop" 
+                class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-xs rounded-xl shadow-md shadow-indigo-100 transition-all hover:shadow-indigo-200">
+          <i data-lucide="play" class="w-3.5 h-3.5"></i>
+          <span>Simulate Doorbell Loop</span>
+        </button>
+      </div>
+
+      <!-- Stepper Pipeline -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mt-6">
+        <!-- Step 1 -->
+        <div id="step-node-1" class="step-card bg-slate-50 border border-slate-200 rounded-xl p-4 transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="w-7 h-7 rounded-full bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center step-badge">1</span>
+            <i data-lucide="bell" class="w-4 h-4 text-slate-400 step-icon"></i>
+          </div>
+          <h4 class="text-sm font-bold text-slate-800">Event ("Doorbell")</h4>
+          <p class="text-xs text-slate-500 mt-1">PR opened from <code class="text-indigo-600">fix-attempt</code> branch.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div id="step-node-2" class="step-card bg-slate-50 border border-slate-200 rounded-xl p-4 transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="w-7 h-7 rounded-full bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center step-badge">2</span>
+            <i data-lucide="cpu" class="w-4 h-4 text-slate-400 step-icon"></i>
+          </div>
+          <h4 class="text-sm font-bold text-slate-800">Action Trigger</h4>
+          <p class="text-xs text-slate-500 mt-1"><code class="text-indigo-600">opencode.yml</code> workflow triggers automatically.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div id="step-node-3" class="step-card bg-slate-50 border border-slate-200 rounded-xl p-4 transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="w-7 h-7 rounded-full bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center step-badge">3</span>
+            <i data-lucide="bot" class="w-4 h-4 text-slate-400 step-icon"></i>
+          </div>
+          <h4 class="text-sm font-bold text-slate-800">Opencode Review</h4>
+          <p class="text-xs text-slate-500 mt-1">Opencode AI parses PR diff without human intervention.</p>
+        </div>
+
+        <!-- Step 4 -->
+        <div id="step-node-4" class="step-card bg-slate-50 border border-slate-200 rounded-xl p-4 transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="w-7 h-7 rounded-full bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center step-badge">4</span>
+            <i data-lucide="shield-alert" class="w-4 h-4 text-slate-400 step-icon"></i>
+          </div>
+          <h4 class="text-sm font-bold text-slate-800">Loop Bug Caught!</h4>
+          <p class="text-xs text-slate-500 mt-1">Off-by-one loop boundary bug flagged on GitHub PR.</p>
+        </div>
+      </div>
+
+      <!-- Live Simulation Log / Console -->
+      <div id="loop-console" class="mt-4 p-3 bg-slate-900 text-slate-300 font-mono text-xs rounded-xl border border-slate-800 hidden">
+        <div class="flex items-center gap-2 mb-1.5 text-slate-400 pb-1.5 border-b border-slate-800">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>Doorbell Loop Event Console</span>
+        </div>
+        <p id="loop-console-text" class="text-emerald-400">Ready to simulate...</p>
+      </div>
+    </section>
+
+    <!-- 2. Loop Engineering Section: Algorithmic Loop Boundary Toggle -->
+    <section class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-2xl p-6 border border-indigo-900/50 shadow-md">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-amber-400 text-slate-950">Concept 2</span>
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <i data-lucide="code-2" class="w-5 h-5 text-indigo-400"></i>
+              Algorithmic Loop Boundary Simulation (`inventory.py`)
+            </h3>
+          </div>
+          <p class="text-xs text-slate-300 mt-1 max-w-2xl leading-relaxed">
+            Test karein ke loop bounds mein subtle off-by-one error kaise data corrupt karta hai. 
+            <strong>Clean Mode</strong> poori list check karta hai, jabke <strong>Buggy Mode</strong> aakhri item ko silently skip kar deta hai!
+          </p>
+        </div>
+
+        <!-- Mode Toggle Switch -->
+        <div class="flex items-center gap-3 bg-slate-800/90 p-1.5 rounded-xl border border-slate-700">
+          <button id="btn-mode-clean" 
+                  class="px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 transition-all bg-emerald-600 text-white shadow-sm">
+            <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+            <span>Clean: len(items)</span>
+          </button>
+          <button id="btn-mode-buggy" 
+                  class="px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 transition-all text-slate-300 hover:text-white hover:bg-slate-700/60">
+            <i data-lucide="bug" class="w-3.5 h-3.5"></i>
+            <span>Planted Bug: len(items)-1</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Current Mode Banner Alert -->
+      <div id="mode-alert-banner" class="mt-4 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs flex items-center justify-between">
+        <span class="flex items-center gap-2">
+          <i data-lucide="info" class="w-4 h-4 text-emerald-400"></i>
+          <span id="mode-alert-text"><strong>Clean Mode Active:</strong> Iterating through all <code>range(len(items))</code>. Expired items are properly purged.</span>
+        </span>
+        <span class="font-mono text-[11px] opacity-80">Branch: master</span>
+      </div>
+    </section>
 
     <!-- Top Banner / Reference Date Bar -->
     <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -237,43 +358,46 @@
         <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between text-xs text-slate-500 gap-2">
           <span class="flex items-center gap-1.5">
             <i data-lucide="terminal" class="w-3.5 h-3.5 text-indigo-500"></i>
-            <span>Algorithm: <code class="font-mono text-slate-700">remove_expired_items(items, today)</code></span>
+            <span>Current Execution: <code id="active-algorithm-label" class="font-mono text-slate-700 font-semibold">remove_expired_items_clean()</code></span>
           </span>
           <span id="filtered-count" class="font-medium text-slate-600">Showing 0 items</span>
         </div>
       </div>
     </div>
 
-    <!-- Python Algorithm Interactive Card -->
+    <!-- Interactive Loop Comparison Card -->
     <div class="bg-slate-900 text-slate-200 rounded-2xl p-6 border border-slate-800 shadow-xl">
       <div class="flex items-center justify-between mb-4">
         <div class="flex items-center gap-2">
           <div class="w-3 h-3 rounded-full bg-rose-500"></div>
           <div class="w-3 h-3 rounded-full bg-amber-500"></div>
           <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
-          <span class="text-xs font-mono text-slate-400 ml-2">inventory.py vs UI Logic</span>
+          <span class="text-xs font-mono text-slate-400 ml-2">Loop Bound Comparison (`inventory.py`)</span>
         </div>
-        <span class="text-xs font-medium bg-slate-800 px-2.5 py-1 rounded text-slate-300">Python 3 & JavaScript Equivalence</span>
+        <span class="text-xs font-medium bg-slate-800 px-2.5 py-1 rounded text-slate-300">Clean (master) vs Planted Bug (fix-attempt)</span>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs">
-        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80">
-          <p class="text-emerald-400 mb-2 font-semibold"># Python backend logic (inventory.py)</p>
+        <div class="bg-slate-950 p-4 rounded-xl border border-emerald-900/40">
+          <p class="text-emerald-400 mb-2 font-semibold">✓ Clean Loop (master branch)</p>
           <pre class="text-slate-300 leading-relaxed overflow-x-auto"><code>def remove_expired_items(items, today):
     result = []
+    # Checks ALL items from index 0 to len(items)-1
     for i in range(len(items)):
         name, expiry_date = items[i]
         if expiry_date > today:
             result.append((name, expiry_date))
     return result</code></pre>
         </div>
-        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80">
-          <p class="text-indigo-400 mb-2 font-semibold">// JavaScript frontend logic (app.js)</p>
-          <pre class="text-slate-300 leading-relaxed overflow-x-auto"><code>function removeExpiredItems(items, today) {
-    // Retains non-expired items where expiryDate > today
-    return items.filter(item => {
-        return item.expiryDate > today;
-    });
-}</code></pre>
+        <div class="bg-slate-950 p-4 rounded-xl border border-rose-900/40">
+          <p class="text-rose-400 mb-2 font-semibold">✗ Planted Off-by-One Bug (fix-attempt branch)</p>
+          <pre class="text-slate-300 leading-relaxed overflow-x-auto"><code>def remove_expired_items(items, today):
+    result = []
+    # BUG: Stops early! Last element items[-1] is SKIPPED
+    for i in range(len(items) - 1):
+        name, expiry_date = items[i]
+        if expiry_date > today:
+            result.append((name, expiry_date))
+    return result</code></pre>
         </div>
       </div>
     </div>

@@ -1,24 +1,29 @@
 /**
  * Doorbell Loop Inventory Management - Frontend Logic
- * Replicates and visualizes the remove_expired_items(items, today) logic from inventory.py
+ * Replicates and visualizes:
+ * 1. The Event-Driven "Doorbell Review Loop" (CI/CD Action)
+ * 2. The Algorithmic Loop Boundary Simulation (Clean vs Off-by-One Planted Bug)
  */
 
 // Storage key for persisting items
 const STORAGE_KEY = 'doorbell_loop_inventory_items';
 
 // Default sample data inspired by test_inventory.py
+// Notice the last item ("Orange Juice" or "Red Apples") is expired to clearly demonstrate the loop bug!
 const DEFAULT_SAMPLES = [
   { id: '1', name: 'Organic Bananas', category: 'Produce', expiryDate: '2027-01-01' },
   { id: '2', name: 'Fresh Milk', category: 'Dairy', expiryDate: '2026-11-20' },
   { id: '3', name: 'Brown Eggs', category: 'Dairy', expiryDate: '2026-12-05' },
   { id: '4', name: 'Artisan Sourdough', category: 'Bakery', expiryDate: '2023-12-01' },
-  { id: '5', name: 'Red Apples', category: 'Produce', expiryDate: '2023-01-01' },
-  { id: '6', name: 'Orange Juice', category: 'Beverages', expiryDate: '2023-06-01' }
+  { id: '5', name: 'Red Apples (Expired)', category: 'Produce', expiryDate: '2023-01-01' },
+  { id: '6', name: 'Orange Juice (Last Item)', category: 'Beverages', expiryDate: '2023-06-01' }
 ];
 
 // Application State
 let inventory = [];
 let todayReference = getFormattedTodayDate();
+let currentLoopMode = 'clean'; // 'clean' or 'buggy'
+let lastSkippedItemId = null; // Stores ID of item skipped by buggy loop
 
 /**
  * Returns current date formatted as YYYY-MM-DD
@@ -32,7 +37,7 @@ function getFormattedTodayDate() {
 }
 
 /**
- * Core Algorithm - Mirroring inventory.py:
+ * 1. Clean Loop Algorithm - Mirroring master branch inventory.py:
  * def remove_expired_items(items, today):
  *     result = []
  *     for i in range(len(items)):
@@ -41,8 +46,54 @@ function getFormattedTodayDate() {
  *             result.append((name, expiry_date))
  *     return result
  */
-function removeExpiredItems(items, today) {
-  return items.filter(item => item.expiryDate > today);
+function removeExpiredItemsClean(items, today) {
+  const result = [];
+  for (let i = 0; i < items.length; i++) {
+    const item = items[i];
+    if (item.expiryDate > today) {
+      result.push(item);
+    }
+  }
+  return { updatedItems: result, skippedItem: null };
+}
+
+/**
+ * 2. Buggy Loop Algorithm - Mirroring fix-attempt branch inventory.py:
+ * def remove_expired_items(items, today):
+ *     result = []
+ *     # BUG: Stops at len(items) - 1, skipping the last element
+ *     for i in range(len(items) - 1):
+ *         name, expiry_date = items[i]
+ *         if expiry_date > today:
+ *             result.append((name, expiry_date))
+ *     return result
+ */
+function removeExpiredItemsBuggy(items, today) {
+  if (items.length === 0) {
+    return { updatedItems: [], skippedItem: null };
+  }
+
+  const result = [];
+  // Loop iterates len(items) - 1 times
+  for (let i = 0; i < items.length - 1; i++) {
+    const item = items[i];
+    if (item.expiryDate > today) {
+      result.push(item);
+    }
+  }
+
+  // The last item is never checked by the loop!
+  // In real Python execution, whatever was not filtered remains in memory or is dropped.
+  // Here we show that the last item is silently preserved even if expired.
+  const lastItem = items[items.length - 1];
+  const isLastItemExpired = lastItem.expiryDate <= today;
+
+  if (isLastItemExpired) {
+    result.push(lastItem); // Silently escapes deletion!
+    return { updatedItems: result, skippedItem: lastItem };
+  }
+
+  return { updatedItems: result, skippedItem: null };
 }
 
 /**
@@ -159,14 +210,26 @@ function renderTable() {
   } else {
     emptyState.classList.add('hidden');
 
-    filteredItems.forEach(item => {
+    filteredItems.forEach((item, index) => {
       const { label, badgeClass } = getItemStatus(item.expiryDate, todayReference);
+      const isSkippedByBug = item.id === lastSkippedItemId;
 
       const row = document.createElement('tr');
-      row.className = 'hover:bg-slate-50/70 border-b border-slate-100 transition-colors';
+      row.className = `hover:bg-slate-50/70 border-b border-slate-100 transition-colors ${isSkippedByBug ? 'row-skipped-by-bug' : ''}`;
+      
+      const skippedBadgeHtml = isSkippedByBug 
+        ? `<span class="inline-flex items-center gap-1 ml-2 px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-300">
+             <i data-lucide="alert-octagon" class="w-3 h-3"></i> Skipped by len(items)-1
+           </span>`
+        : '';
+
       row.innerHTML = `
         <td class="py-3 px-4">
-          <div class="font-semibold text-slate-800">${escapeHtml(item.name)}</div>
+          <div class="flex items-center">
+            <span class="font-semibold text-slate-800">${escapeHtml(item.name)}</span>
+            ${skippedBadgeHtml}
+          </div>
+          ${index === filteredItems.length - 1 ? '<span class="text-[10px] text-slate-400 font-mono">(last item in list)</span>' : ''}
         </td>
         <td class="py-3 px-4">
           <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-600">
@@ -247,7 +310,7 @@ function handleAddItem(event) {
     expiryDate
   };
 
-  inventory.unshift(newItem);
+  inventory.push(newItem);
   saveInventory();
   renderTable();
 
@@ -266,6 +329,9 @@ function handleDeleteItem(id) {
   const index = inventory.findIndex(item => item.id === id);
   if (index !== -1) {
     const [deleted] = inventory.splice(index, 1);
+    if (lastSkippedItemId === id) {
+      lastSkippedItemId = null;
+    }
     saveInventory();
     renderTable();
     showToast(`Removed "${deleted.name}".`, 'info');
@@ -273,22 +339,137 @@ function handleDeleteItem(id) {
 }
 
 /**
- * Purge expired items using the exact logic from inventory.py
+ * Purge expired items using either Clean or Buggy mode
  */
 function handleRemoveExpired() {
   const initialCount = inventory.length;
-  // Apply removeExpiredItems algorithm
-  inventory = removeExpiredItems(inventory, todayReference);
-  const removedCount = initialCount - inventory.length;
 
-  saveInventory();
-  renderTable();
+  if (currentLoopMode === 'clean') {
+    const { updatedItems } = removeExpiredItemsClean(inventory, todayReference);
+    inventory = updatedItems;
+    lastSkippedItemId = null;
+    const removedCount = initialCount - inventory.length;
+    saveInventory();
+    renderTable();
 
-  if (removedCount > 0) {
-    showToast(`Successfully removed ${removedCount} expired item(s).`, 'success');
+    if (removedCount > 0) {
+      showToast(`Clean Loop: Successfully removed ${removedCount} expired item(s).`, 'success');
+    } else {
+      showToast('No expired items found to remove.', 'info');
+    }
   } else {
-    showToast('No expired items found for the selected comparison date.', 'info');
+    // Buggy Loop Mode: len(items) - 1
+    const { updatedItems, skippedItem } = removeExpiredItemsBuggy(inventory, todayReference);
+    inventory = updatedItems;
+    const removedCount = initialCount - inventory.length;
+    lastSkippedItemId = skippedItem ? skippedItem.id : null;
+    saveInventory();
+    renderTable();
+
+    if (skippedItem) {
+      showToast(`⚠️ Bug Triggered! Last item "${skippedItem.name}" was skipped and NOT removed due to len(items)-1 loop bound!`, 'error');
+    } else if (removedCount > 0) {
+      showToast(`Buggy Loop executed: Removed ${removedCount} items. (Last item was not expired).`, 'warning');
+    } else {
+      showToast('Buggy Loop: No items removed.', 'info');
+    }
   }
+}
+
+/**
+ * Switch Loop Mode (Clean vs Buggy)
+ */
+function setLoopMode(mode) {
+  currentLoopMode = mode;
+  lastSkippedItemId = null;
+
+  const btnClean = document.getElementById('btn-mode-clean');
+  const btnBuggy = document.getElementById('btn-mode-buggy');
+  const alertBanner = document.getElementById('mode-alert-banner');
+  const alertText = document.getElementById('mode-alert-text');
+  const activeAlgorithmLabel = document.getElementById('active-algorithm-label');
+
+  if (mode === 'clean') {
+    btnClean.className = 'px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 transition-all bg-emerald-600 text-white shadow-sm';
+    btnBuggy.className = 'px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 transition-all text-slate-300 hover:text-white hover:bg-slate-700/60';
+    
+    alertBanner.className = 'mt-4 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs flex items-center justify-between';
+    alertText.innerHTML = '<strong>Clean Mode Active:</strong> Iterating through all <code>range(len(items))</code>. Expired items are properly purged.';
+    activeAlgorithmLabel.textContent = 'remove_expired_items_clean() [master]';
+    
+    showToast('Switched to Clean Loop Mode (master branch)', 'success');
+  } else {
+    btnClean.className = 'px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 transition-all text-slate-300 hover:text-white hover:bg-slate-700/60';
+    btnBuggy.className = 'px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 transition-all bg-rose-600 text-white shadow-sm';
+    
+    alertBanner.className = 'mt-4 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center justify-between';
+    alertText.innerHTML = '<strong>Planted Bug Mode Active:</strong> Iterating through <code>range(len(items) - 1)</code>. The last item in the list will be skipped!';
+    activeAlgorithmLabel.textContent = 'remove_expired_items_buggy() [fix-attempt]';
+    
+    showToast('Switched to Planted Bug Mode (fix-attempt branch)', 'error');
+  }
+
+  renderTable();
+}
+
+/**
+ * Interactive Simulation of the Doorbell CI/CD Review Loop
+ */
+let isSimulating = false;
+async function runDoorbellLoopSimulation() {
+  if (isSimulating) return;
+  isSimulating = true;
+
+  const btnSimulate = document.getElementById('btn-simulate-loop');
+  const consoleBox = document.getElementById('loop-console');
+  const consoleText = document.getElementById('loop-console-text');
+
+  consoleBox.classList.remove('hidden');
+  btnSimulate.disabled = true;
+  btnSimulate.classList.add('opacity-50', 'cursor-not-allowed');
+
+  const steps = [
+    {
+      id: 'step-node-1',
+      msg: '🔔 [EVENT] Pull Request opened from branch "fix-attempt" into "master"...'
+    },
+    {
+      id: 'step-node-2',
+      msg: '⚙️ [ACTION] GitHub Actions event triggered! Running .github/workflows/opencode.yml...'
+    },
+    {
+      id: 'step-node-3',
+      msg: '🤖 [AI REVIEW] Opencode agent analyzing PR diff on inventory.py...'
+    },
+    {
+      id: 'step-node-4',
+      msg: '🎯 [BUG CAUGHT] Opencode flags line 11: "for i in range(len(items) - 1)" off-by-one boundary bug!'
+    }
+  ];
+
+  // Reset steps
+  for (let i = 1; i <= 4; i++) {
+    const el = document.getElementById(`step-node-${i}`);
+    el.classList.remove('step-active', 'step-completed');
+  }
+
+  for (let i = 0; i < steps.length; i++) {
+    const currentStep = document.getElementById(steps[i].id);
+    currentStep.classList.add('step-active');
+    consoleText.textContent = steps[i].msg;
+
+    await new Promise(resolve => setTimeout(resolve, 1200));
+
+    currentStep.classList.remove('step-active');
+    currentStep.classList.add('step-completed');
+  }
+
+  consoleText.textContent = '✅ [LOOP COMPLETE] Event-driven review verified! Bug prevented before merging into master.';
+  showToast('Doorbell Loop Simulation Complete!', 'success');
+
+  btnSimulate.disabled = false;
+  btnSimulate.classList.remove('opacity-50', 'cursor-not-allowed');
+  isSimulating = false;
 }
 
 /**
@@ -296,9 +477,10 @@ function handleRemoveExpired() {
  */
 function handleLoadSamples() {
   inventory = [...DEFAULT_SAMPLES];
+  lastSkippedItemId = null;
   saveInventory();
   renderTable();
-  showToast('Loaded unit test sample items.', 'info');
+  showToast('Loaded unit test sample items (last item is expired to test loop bug).', 'info');
 }
 
 /**
@@ -308,6 +490,7 @@ function handleClearAll() {
   if (inventory.length === 0) return;
   if (confirm('Are you sure you want to clear all inventory items?')) {
     inventory = [];
+    lastSkippedItemId = null;
     saveInventory();
     renderTable();
     showToast('All items cleared.', 'info');
@@ -324,12 +507,14 @@ function showToast(message, type = 'info') {
   const colorStyles = {
     success: 'bg-emerald-600 text-white shadow-emerald-200',
     error: 'bg-rose-600 text-white shadow-rose-200',
+    warning: 'bg-amber-600 text-white shadow-amber-200',
     info: 'bg-slate-900 text-white shadow-slate-300'
   }[type] || 'bg-slate-900 text-white shadow-slate-300';
 
   const iconName = {
     success: 'check-circle-2',
-    error: 'alert-circle',
+    error: 'alert-triangle',
+    warning: 'alert-circle',
     info: 'info'
   }[type] || 'info';
 
@@ -349,7 +534,7 @@ function showToast(message, type = 'info') {
     setTimeout(() => {
       toast.remove();
     }, 200);
-  }, 3200);
+  }, 3500);
 }
 
 /**
@@ -364,6 +549,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnClearAll = document.getElementById('btn-clear-all');
   const searchInput = document.getElementById('search-input');
   const filterStatus = document.getElementById('filter-status');
+  const btnModeClean = document.getElementById('btn-mode-clean');
+  const btnModeBuggy = document.getElementById('btn-mode-buggy');
+  const btnSimulateLoop = document.getElementById('btn-simulate-loop');
 
   // Initialize reference date
   dateInput.value = todayReference;
@@ -388,6 +576,10 @@ document.addEventListener('DOMContentLoaded', () => {
   btnClearAll.addEventListener('click', handleClearAll);
   searchInput.addEventListener('input', renderTable);
   filterStatus.addEventListener('change', renderTable);
+
+  btnModeClean.addEventListener('click', () => setLoopMode('clean'));
+  btnModeBuggy.addEventListener('click', () => setLoopMode('buggy'));
+  btnSimulateLoop.addEventListener('click', runDoorbellLoopSimulation);
 
   // Initial load & render
   loadInventory();
